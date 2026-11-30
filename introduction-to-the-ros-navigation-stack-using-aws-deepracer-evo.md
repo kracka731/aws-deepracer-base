@@ -187,7 +187,7 @@ To use the rviz tool to navigate the AWS DeepRacer car:
 1. Open another terminal to launch the rviz tool to send navigation goals to the AWS DeepRacer car.
 
 ```
-rviz2
+rviz2 --ros-args -p use_sim_time:=true
 ```
 
 <p align="center">

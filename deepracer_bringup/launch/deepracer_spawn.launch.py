@@ -34,7 +34,7 @@ def generate_launch_description():
     robot_state_publisher_node = launch_ros.actions.Node(
         package='robot_state_publisher',
         executable='robot_state_publisher',
-        parameters=[{'robot_description': Command(['xacro ', default_model_path])}]
+        parameters=[{'robot_description': Command(['xacro ', default_model_path])}, {'use_sim_time': True}] ## ADDED USESIMTIME = TRUE
     )
 
     load_joint_state_controller = ExecuteProcess(

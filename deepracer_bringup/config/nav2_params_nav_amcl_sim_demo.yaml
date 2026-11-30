@@ -99,7 +99,7 @@ local_costmap:
       height: 3
       resolution: 0.05
       footprint: '[[0.085, 0.085], [0.085, -0.085], [-0.085, -0.085], [-0.085, 0.085]]'
-      plugins: ["voxel_layer", "inflation_layer"]
+      plugins: ["voxel_layer", "inflation_layer"] 
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
         cost_scaling_factor: 3.0
@@ -146,7 +146,10 @@ global_costmap:
       footprint: '[[0.085, 0.085], [0.085, -0.085], [-0.085, -0.085], [-0.085, 0.085]]'
       resolution: 0.05
       track_unknown_space: true
-      plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
+      plugins: ["static_layer", "obstacle_layer", "inflation_layer"] 
+      static_layer:
+        plugin: "nav2_costmap_2d::StaticLayer"
+        map_subscribe_transient_local: True
       obstacle_layer:
         plugin: "nav2_costmap_2d::ObstacleLayer"
         enabled: True
@@ -202,7 +205,7 @@ planner_server:
           w_dist: 0.0                   # weight to bind path to original as optional replacement for cost weight
           w_smooth: 30000.0             # weight to maximize smoothness of path
           w_cost: 0.025                 # weight to steer robot away from collision and cost
-          cost_scaling_factor: 10.0     # this should match the inflation layer's parameter
+          cost_scaling_factor: 3.0     # this should match the inflation layer's parameter
         optimizer:
           max_time: 0.10                # maximum compute time for smoother
           max_iterations: 500           # max iterations of smoother
